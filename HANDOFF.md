@@ -1,6 +1,14 @@
 # TechCloud — premium custom-theme preview
 
-Updated 24 November 2026.
+Updated 15 December 2026.
+
+## Terms of Service publication — 15 December
+
+The existing production WordPress page 56 now publishes the supplied Terms dated 14 December 2026. The [web version](https://techcloud.sg/terms-and-conditions/) contains 41 sections in native editor blocks. The [document viewer](https://techcloud.sg/terms-and-conditions/?terms_view=document) serves 37 page images. Both use the standard theme width.
+
+The live installation uses the standalone TechCloud Terms of Service plugin 1.0.1. It provides the reader template and assets. The previous page content, excerpt, title and template were backed up in page meta `_tc_terms_before_20261214`. The release ZIP, its exact source and the pre-change public snapshot are in `artifacts/terms-publication-20261215/`. The local review uses the theme template and `scripts/prepare-terms-review.php`.
+
+Logged-out checks matched the rendered text to the source PDF extraction and all 37 public images to their local originals. At widths from 320 to 1600 px, Next, Previous, Go, Back and Forward kept zoom and changed pages in place. A direct page URL and paging with JavaScript disabled also passed.
 
 ## Author sitemap removal — 24 November
 
