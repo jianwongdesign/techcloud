@@ -1,6 +1,10 @@
 # TechCloud — premium custom-theme preview
 
-Updated 15 December 2026.
+Updated 17 December 2026.
+
+## WooCommerce local preparation — 17 December
+
+The exact production Terms plugin is checkpointed under `plugins/techcloud-terms/`. The [local WooCommerce shop](http://localhost:8129/shop/) uses the existing Shop route, a single virtual test product and an offline payment method. Test order 103 reached On hold for SGD 1.00. The production Shop continues to show the equipment enquiry placeholder. The [integration steps and local restart instructions](docs/WOOCOMMERCE-SETUP.md) include the [client launch checklist](output/pdf/TechCloud%20WooCommerce%20Launch%20Checklist.pdf).
 
 ## Terms of Service publication — 15 December
 

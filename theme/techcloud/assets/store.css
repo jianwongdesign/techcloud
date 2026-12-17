@@ -1,0 +1,6 @@
+.tc-store { padding-block: clamp(24px, 4vw, 60px) clamp(48px, 6vw, 88px); }
+.tc-store-nav { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.tc-store-nav a { color: var(--blue); font-weight: 650; padding-block: 6px; }
+.tc-store-nav a:hover { text-decoration: underline; }
+.tc-store .woocommerce-products-header { margin-block: 24px; }
+.tc-store .product_title { font-size: clamp(2rem, 4vw, 3.6rem); }
