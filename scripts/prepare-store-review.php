@@ -35,5 +35,23 @@ if (!wc_get_product_id_by_sku($sku)) {
     $product->set_status('publish');
     $product->save();
 }
+// Give the local sample a real image through the normal product media field.
+$product = wc_get_product(wc_get_product_id_by_sku($sku));
+if (!$product->get_image_id()) {
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/media.php';
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    $source = get_theme_file_path('assets/support-poster.webp');
+    $temp = wp_tempnam('techcloud-demo-service.webp');
+    if (!copy($source, $temp)) WP_CLI::error('Could not prepare the local demo image.');
+    $image = media_handle_sideload(['name' => 'techcloud-demo-service.webp', 'tmp_name' => $temp], $product->get_id());
+    if (is_wp_error($image)) {
+        wp_delete_file($temp);
+        WP_CLI::error($image->get_error_message());
+    }
+    update_post_meta($image, '_wp_attachment_image_alt', 'IT support team reviewing a laptop');
+    $product->set_image_id($image);
+    $product->save();
+}
 flush_rewrite_rules(false);
 WP_CLI::success('The local store, SGD review product, Terms link and offline test payment method are ready.');

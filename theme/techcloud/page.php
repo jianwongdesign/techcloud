@@ -1,4 +1,9 @@
-<?php get_header(); ?>
+<?php
+if (function_exists('is_woocommerce') && (is_cart() || is_checkout() || is_account_page())) {
+    get_template_part('inc/store-page');
+    return;
+}
+get_header(); ?>
 <main id="main" class="wrap">
 <?php while (have_posts()) : the_post();
     $brief_service = get_post_meta(get_the_ID(), '_tc_client_brief_source', true) && wp_get_post_parent_id(get_the_ID());

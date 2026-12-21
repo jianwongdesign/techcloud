@@ -1,6 +1,19 @@
 # TechCloud — premium custom-theme preview
 
-Updated 17 December 2026.
+Updated 21 December 2026.
+
+## Restart after the WooCommerce redesign — 21 December
+
+The local shop includes the redesigned catalogue, product, cart, one-page checkout, order confirmation and account screens. The catalogue supports search, sorting and remembered Grid/List views. Product enquiries prefill the Contact form. Buy now carries the selected quantity into checkout, and the Cart link shows the item count. The review uses the demo product and offline payment method. The WooCommerce changes are prepared for local review only.
+
+After restarting the Mac, start Colima if needed, then run the following commands from this project and open the [local catalogue](http://localhost:8129/shop/#tc-catalog).
+
+```sh
+docker-compose up -d wordpress
+docker-compose ps
+```
+
+The existing database and media persist in the named volumes `techcloud_database` and `techcloud_wordpress`. The local shop returned HTTP 200 before restart. The latest completed offline checkout was order 107. Existing browser checks covered search, grid/list selection, product enquiries, quantities, cart count updates and checkout across desktop, tablet and phone. Next input for launch is TechCloud’s approved catalogue, prices, fulfilment and payment settings. See the [WooCommerce handoff](docs/WOOCOMMERCE-SETUP.md).
 
 ## WooCommerce local preparation — 17 December
 

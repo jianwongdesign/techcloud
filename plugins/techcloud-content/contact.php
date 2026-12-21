@@ -116,6 +116,7 @@ add_action('admin_post_tc_send_enquiry', 'tc_handle_enquiry');
 
 add_shortcode('techcloud_contact_form', function () {
     $feedback = []; $values = tc_enquiry_values([]); $errors = [];
+    $values['message'] = apply_filters('tc_enquiry_initial_message', '');
     $key = isset($_GET['form_feedback']) && is_string($_GET['form_feedback']) ? sanitize_text_field(wp_unslash($_GET['form_feedback'])) : '';
     if (preg_match('/^[A-Za-z0-9]{32}$/', $key)) {
         $feedback = get_transient('tc_form_' . $key) ?: [];
