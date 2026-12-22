@@ -1,0 +1,42 @@
+.tc-brands {
+    display: grid;
+    grid-template-columns: 26% minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 76px);
+    padding-block: clamp(40px, 4vw, 64px);
+    border-block: 1px solid var(--line);
+    scroll-margin-top: 48px;
+}
+.tc-store .tc-brands { margin-top: clamp(42px, 6vw, 84px); border-bottom: 0; padding-bottom: 0 }
+.tc-brands-copy h2 { margin: 0 0 18px; max-width: 11ch; text-wrap: balance; font-size: clamp(34px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -.045em }
+.tc-brands-copy p { margin: 0 0 18px; max-width: 32ch; font-size: 16px; line-height: 1.65 }
+.tc-brands-copy .text-link { color: var(--blue); font-size: 15px; font-weight: 700; gap: 12px; min-height: 44px }
+.tc-brands-copy .text-link:hover { text-decoration: underline; text-underline-offset: 4px }
+.tc-brands-copy .arrow-icon { width: 19px; height: 19px }
+.tc-brands .tc-brands-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.tc-brands-grid > li { display: grid; place-items: center; margin: 0; padding: 0; min-height: clamp(88px, 7.3vw, 110px); background: #fff }
+.tc-brands-grid > li img { display: block; max-width: 74%; max-height: 58px; height: auto; object-fit: contain }
+@media (max-width: 1050px) {
+    .tc-brands { grid-template-columns: minmax(0, 1fr); gap: 22px }
+    .tc-brands-copy h2 { max-width: none; margin-bottom: 10px }
+    .tc-brands-copy p { max-width: none; margin-bottom: 0 }
+}
+@media (max-width: 670px) {
+    .tc-brands { padding-block: 32px; gap: 15px; scroll-margin-top: 82px }
+    .tc-brands-copy h2 { font-size: clamp(26px, 7.4vw, 32px) }
+    .tc-brands-copy p { font-size: 15px }
+    .tc-brands .tc-brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    .tc-brands-grid > li { min-height: 76px }
+    .tc-brands-grid > li img { max-width: 70%; max-height: 44px }
+}

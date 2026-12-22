@@ -2,6 +2,12 @@
 
 Updated 22 December 2026.
 
+## Restart after the brand logo update — 22 December
+
+Start Colima if needed, then run `docker-compose up -d wordpress` from this repository. Reopen [homepage brands](http://localhost:8129/#brands) and [shop brands](http://localhost:8129/shop/#brands). The existing database and media are in the local Docker volumes `techcloud_database` and `techcloud_wordpress`. Keep both volumes when restarting.
+
+The theme displays all 16 supplied brands after the homepage services and below the main shop catalogue. The heading is “Brands we work with”. [Logo sources](docs/BRAND-LOGOS.md) are recorded and the assets are bundled with the theme. The local browser check confirmed all 16 images loaded without horizontal page overflow on both pages at seven widths from 320 to 1440 px. Desktop, tablet and phone screenshots are in `~/Downloads/TechCloud - Brand Logos/`. This update is for local review only. No production or public preview changes were made.
+
 ## Shop review for the client — 22 December
 
 The [eight-page shop preview](output/pdf/TechCloud%20Shop%20Preview.pdf) is ready to share. Pages 1–6 cover the customer experience on desktop and mobile. Pages 7–8 show staff how to update the catalogue and review a batch. The PDF, individual WhatsApp images and ZIP are also in `~/Downloads/TechCloud Shop Preview - 22 Dec 2026/`. Only the PDF is tracked in Git.
