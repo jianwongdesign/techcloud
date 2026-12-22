@@ -22,6 +22,7 @@ services:
       - wordpress:/var/www/html
       - ./theme/techcloud:/var/www/html/wp-content/themes/techcloud
       - ./plugins/techcloud-content:/var/www/html/wp-content/plugins/techcloud-content
+      - ./plugins/techcloud-commerce:/var/www/html/wp-content/plugins/techcloud-commerce
       - ./scripts:/scripts:ro
     depends_on:
       - database

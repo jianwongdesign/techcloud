@@ -1,5 +1,7 @@
 # TechCloud WooCommerce setup
 
+For the 21 December local catalogue and purchasing changes, see the [Product Manager guide](PRODUCT-MANAGER.md). The plugin requires WooCommerce and TechCloud Content. Include the plugin and the store stylesheet changes together for staging review.
+
 ## Current state on 17 December 2026
 
 The public header points to [Shop](https://techcloud.sg/shop/), which displays the existing IT equipment enquiry page. The local WordPress site has a working [shop](http://localhost:8129/shop/) using WooCommerce 11.3.2, the TechCloud theme, SGD and the existing Terms page. The sample product is virtual and costs S$1 for testing. The only enabled payment method is an offline test method. TechCloud still needs to confirm its launch products, fulfilment, tax and merchant settings.

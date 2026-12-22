@@ -118,7 +118,7 @@
     .tc-catalog-hero > div { width: 100%; padding: 22px; }
     .tc-catalog-hero .text-link { margin: 10px 0 0; display: flex; width: fit-content; }
     .tc-catalog-hero p { margin: 10px 0 16px; }
-    .woocommerce .tc-store ul.products, .woocommerce.single-product .tc-store div.product.type-product { grid-template-columns: 1fr; }
+    .woocommerce .tc-store ul.products, .woocommerce.single-product .tc-store div.product.type-product { grid-template-columns: minmax(0,1fr); }
     .woocommerce .tc-store ul.products li.product { width: 100%; }
     .tc-store-body .wc-block-components-sidebar-layout .wc-block-components-main { padding: 16px 12px; }
     .tc-store-body .wc-block-components-sidebar-layout .wc-block-components-sidebar { padding: 14px 12px; }
@@ -199,3 +199,4 @@
     line-height: 1; font-variant-numeric: tabular-nums;
 }
 .tc-store-nav [aria-current="page"] .tc-cart-count { background: var(--blue); color: white; }
+.tc-store .woocommerce-Reviews :is(input, textarea) { max-width: 100%; }

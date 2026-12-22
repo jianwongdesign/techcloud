@@ -1,0 +1,32 @@
+.tc-store-nav { flex-wrap:wrap; row-gap:0 }
+.tc-store-nav .tcq-open,.tc-store .tcq-add,#tcq button { font:inherit; font-size:.94rem; font-weight:650; cursor:pointer; color:var(--blue); background:transparent; border:0; padding:0; min-height:44px }
+.tc-store-nav .tcq-open { margin-left:auto }
+.tc-store .tcq-add { display:block; margin:0 0 6px }
+.tc-store ul.products li.product .tcq-add { margin:8px 22px 0 }
+.tc-store .tcq-add:hover,#tcq button:hover,.tcq-open:hover { text-decoration:underline }
+.tc-store .tcq-add.tcq-primary { padding:10px 18px; background:var(--blue); color:white; border-radius:5px }
+.tc-store ul.products li.product .tcq-primary { margin-top:auto }
+.tc-catalog-toolbar[data-layout="list"] ~ ul.products li.product .tcq-add { margin:0 }
+.tc-store .tcq-add[hidden],#tcq [hidden] { display:none }
+.tcq-tiers { display:flex; flex-wrap:wrap; gap:6px 18px; padding:14px; margin:16px 0; background:var(--light); font-size:.92rem; border-left:3px solid var(--blue) }
+.tcq-tiers strong { flex-basis:100% }
+#tcq { width:min(590px,94vw); max-height:85dvh; padding:clamp(16px,4vw,32px); border:0; border-top:5px solid var(--blue); border-radius:10px; color:var(--ink); box-shadow:0 20px 90px #10213a40 }
+#tcq::backdrop { background:#0f1d35aa }
+#tcq h2 { font-size:clamp(1.5rem,4vw,2rem); margin:0 }
+#tcq .tcq-head button { font-size:2rem; width:44px }
+.tcq-head,.tcq-actions { display:flex; gap:12px; justify-content:space-between; align-items:center }
+.tcq-actions { flex-wrap:wrap; color:var(--blue); font-weight:650 }
+#tcq p { color:var(--muted); margin:10px 0 20px }
+.tcq-line { border-block-start:1px solid var(--line); padding:14px 0; display:grid; grid-template-columns:minmax(0,1fr) 6em auto; gap:12px; align-items:center; overflow-wrap:anywhere }
+.tcq-line small { display:block; color:var(--muted); font-weight:400 }
+.tcq-line input { width:100%; min-height:44px; border:1px solid #8595ae; border-radius:5px; font:inherit; padding:6px }
+@media(max-width:510px) {
+    .tc-store-nav { gap:0 14px; align-items:center }
+    .tc-store-nav .tcq-open { margin-left:0 }
+    .tcq-line { grid-template-columns:1fr auto }
+    .tcq-line strong { grid-column:1/-1 }
+    .tcq-line input { max-width:7em }
+}
+#tcq .tcq-actions a.button { color:white; background:var(--blue); padding:13px 18px; min-height:44px; border-radius:5px; line-height:1.35; font-weight:650; text-align:center }
+#tcq .tcq-actions a.button:hover { background:#262c70 }
+.tc-store .summary :is(.product_title,.product_meta) { overflow-wrap:anywhere }

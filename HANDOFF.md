@@ -1,6 +1,18 @@
 # TechCloud — premium custom-theme preview
 
-Updated 21 December 2026.
+Updated 22 December 2026.
+
+## Shop review for the client — 22 December
+
+The [eight-page shop preview](output/pdf/TechCloud%20Shop%20Preview.pdf) is ready to share. Pages 1–6 cover the customer experience on desktop and mobile. Pages 7–8 show staff how to update the catalogue and review a batch. The PDF, individual WhatsApp images and ZIP are also in `~/Downloads/TechCloud Shop Preview - 22 Dec 2026/`. Only the PDF is tracked in Git.
+
+The sample services, prices and discounts illustrate the local build. The temporary products were removed after capture, leaving the original demo service. The confirmation screen shows a separate S$1 offline test order. The files have not been sent to the client. The WooCommerce changes remain local for review, separate from production and the expired static preview.
+
+## Product Manager and B2B quotes — 21 December
+
+The local [Product Manager](http://localhost:8129/wp-admin/edit.php?post_type=product&page=tc-manager) is mounted from `plugins/techcloud-commerce/` and activated in the existing Docker volume. It supports simple-product CSV updates, the quick editor, draft creation, price calculation, batch history and reversal. The shop now has a quotation list linked to Contact, quote-only mode and quantity discounts. The [operator guide](docs/PRODUCT-MANAGER.md) covers the template, examples, restart and local checks. Test fixtures were removed. Production and the public preview have not been updated with these features.
+
+Before staging, obtain the approved products, prices, volume rules and fulfilment settings. Check scheduled jobs on the target host. The local review showed overdue WooCommerce maintenance and analytics jobs. No supplier feed, corporate pricing or live payments were connected.
 
 ## Restart after the WooCommerce redesign — 21 December
 

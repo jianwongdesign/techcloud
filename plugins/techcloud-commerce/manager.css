@@ -1,0 +1,55 @@
+.tcm { max-width:1200px; color:#192941; font-size:14px }
+.tcm header { background:#192941; color:#bbdafe; padding:26px 30px; border-left:5px solid #567add }
+.tcm header span { font:600 12px/1.6 ui-monospace,monospace; letter-spacing:.13em }
+.tcm header h1 { color:white; font-weight:600; letter-spacing:-.03em; font-size:30px }
+.tcm nav,.tcm-bar,.tcm fieldset { display:flex; gap:12px 22px; flex-wrap:wrap; align-items:center }
+.tcm nav { margin:0 0 20px; border-bottom:1px solid #cdd6e1 }
+.tcm nav a { color:#45556c; padding:16px 0 13px; font-weight:600; text-decoration:none; border-bottom:3px solid transparent }
+.tcm nav [aria-current] { color:#2849aa; border-color:currentColor }
+.tcm-split { display:grid; grid-template-columns:1.35fr 1fr; gap:18px }
+.tcm section { background:white; border:1px solid #cdd6e1; padding:clamp(16px,3vw,32px); min-width:0 }
+.tcm section h2 { font-size:21px; margin:0; line-height:1.3; color:inherit }
+.tcm p,.tcm dd { font-size:14px; line-height:1.6; color:#45556c; margin:8px 0 18px }
+.tcm dt,.tcm legend,.tcm summary { font-weight:600 }
+.tcm legend { margin-bottom:12px }
+.tcm fieldset,.tcm-upload { margin:20px 0 }
+.tcm-upload { display:block; border:1px dashed #7289ab; padding:20px; background:#f4f8ff; font-weight:600 }
+.tcm-upload input { display:block; margin-top:12px; font-weight:400; width:100% }
+.tcm .button { padding:5px 17px; font-size:14px; font-weight:600 }
+.tcm .button-primary { background:#2948ab; border-color:#2948ab }
+.tcm-bar { margin:24px 0 4px }
+.tcm-scroll { overflow:auto; max-height:58vh; margin-top:16px }
+.tcm table { border-collapse:collapse; width:100%; text-align:left; font-variant-numeric:tabular-nums }
+.tcm td,.tcm th { padding:12px 8px; border-bottom:1px solid #dde5ef; overflow-wrap:anywhere }
+.tcm th { background:#eef3f9; position:sticky; top:0 }
+.tcm details { padding:16px 0; border-top:1px solid #dde5ef }
+.tcm summary { cursor:pointer; line-height:1.6 }
+.tcm-stats { display:grid; grid-template-columns:repeat(4,1fr); margin:22px 0; gap:12px }
+.tcm-stats div { border-left:3px solid #567add; padding-left:12px }
+.tcm-stats b { display:block; font-size:26px; line-height:1.4 }
+.tcm .tcm-error { border-left:4px solid #b33136; color:#86232a; padding:16px; background:#fff2ef }
+@media (max-width:950px) { .tcm-split { grid-template-columns:1fr } .tcm-stats { grid-template-columns:1fr 1fr } }
+.tcm .tcm-editor td:first-child { min-width:130px }
+.tcm .tcm-editor input:not([type=hidden]),.tcm .tcm-editor select { min-height:36px; width:100%; min-width:96px; max-width:none }
+.tcm .tcm-editor td:nth-child(2) input { min-width:200px }
+.tcm .tcm-editor td:nth-child(5) select { min-width:128px }
+.tcm .tcm-editor td:last-child input { min-width:140px }
+@media (max-width:1150px) {
+    .tcm-editor :is(table,tbody) { display:block }
+    .tcm-editor thead { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden }
+    .tcm-editor tr { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 12px; padding:12px 0 20px; border-top:2px solid #cdd6e1 }
+    .tcm .tcm-editor td { display:block; padding:0; border:none }
+    .tcm-editor td:first-child { grid-column:1/-1; font-weight:600; display:flex; gap:8px }
+    .tcm-editor td:first-child br { display:none }
+    .tcm-editor td:nth-child(2) { grid-column:1/-1 }
+    .tcm-editor td[data-field]::before { display:block; content:attr(data-field); margin-bottom:4px; color:#45556c; font-size:13px; font-weight:600 }
+    .tcm .tcm-editor td:last-child input,.tcm .tcm-editor td:nth-child(5) select { min-width:0 }
+}
+@media (max-width:700px) {
+    .tcm-editor tr { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .tcm .tcm-editor td:nth-child(5),.tcm .tcm-editor td:last-child { grid-column:1/-1 }
+    .tcm .tcm-editor input:not([type=hidden]),.tcm .tcm-editor select { min-height:44px }
+}
+.tcm section hr { margin:26px 0 18px }
+.tcm form:has([name=scope]:checked:not([value=all])) .tcm-drafts { display:none }
+.tcm .tcm-editor :is(input,select) { box-sizing:border-box; margin:0 }
