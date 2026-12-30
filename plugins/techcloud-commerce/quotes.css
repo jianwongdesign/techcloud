@@ -1,7 +1,7 @@
 .tc-store-nav { flex-wrap:wrap; row-gap:0 }
 .tc-store-nav .tcq-open,.tc-store .tcq-add,#tcq button { font:inherit; font-size:.94rem; font-weight:650; cursor:pointer; color:var(--blue); background:transparent; border:0; padding:0; min-height:44px }
 .tc-store-nav .tcq-open { margin-left:auto }
-.tc-store .tcq-add { display:block; margin:0 0 6px }
+.tc-store .tcq-add { display:inline-flex; align-items:center; justify-content:center; width:fit-content; margin:0 0 6px; text-decoration:none }
 .tc-store ul.products li.product .tcq-add { margin:8px 22px 0 }
 .tc-store .tcq-add:hover,#tcq button:hover,.tcq-open:hover { text-decoration:underline }
 .tc-store .tcq-add.tcq-primary { padding:10px 18px; background:var(--blue); color:white; border-radius:5px }

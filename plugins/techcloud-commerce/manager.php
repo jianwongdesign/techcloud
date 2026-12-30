@@ -218,7 +218,7 @@ function editor_screen() {
             $attrs = 'name="rows['.$id.']['.$key.']" aria-label="'.esc_attr($s['sku'].' '.$key).'"';
             echo '<td data-field="'.esc_attr(ucfirst($key)).'">';
             if ($key === 'name') echo '<input type="hidden" name="versions['.$id.']" value="'.esc_attr(wp_create_nonce('tc_row_'.serialize($s))).'">';
-            if ($key === 'mode') echo '<select '.$attrs.'><option value="buy">Buy</option><option value="quote" '.selected($s['mode'],'quote',false).'>Quote only</option></select>';
+            if ($key === 'mode') echo '<select '.$attrs.'><option value="buy">Buy and quote</option><option value="quote" '.selected($s['mode'],'quote',false).'>Quote only</option></select>';
             else echo '<input '.$attrs.' value="'.esc_attr($s[$key]).'" size="'.($key==='name'?24:10).'">';
             echo '</td>';
         }

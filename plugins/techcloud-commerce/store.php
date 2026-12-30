@@ -65,10 +65,19 @@ add_action('woocommerce_single_product_summary', function () {
 
 function quote_button() {
     global $product;
-    if (!$product || !$product->is_type('simple') || post_password_required($product->get_id())) return;
-    printf('<button hidden type="button" class="tcq-add %s" data-id="%d" data-sku="%s" data-name="%s">Add to quote</button>',
-        quote_only($product) ? 'tcq-primary' : '', $product->get_id(), esc_attr($product->get_sku()), esc_attr($product->get_name()));
+    if (!$product instanceof \WC_Product || post_password_required($product->get_id())) return;
+    $url = add_query_arg(['tc_quote_product' => $product->get_id(), 'service' => 'not-sure'], home_url('/contact/'));
+    printf('<a class="tcq-add %s" href="%s" data-id="%d" data-sku="%s" data-name="%s">Request a bulk quote</a>',
+        quote_only($product) ? 'tcq-primary' : '', esc_url($url . '#contact-form'), $product->get_id(), esc_attr($product->get_sku()), esc_attr($product->get_name()));
 }
+add_filter('tc_enquiry_initial_message', function ($message) {
+    $id = filter_input(INPUT_GET, 'tc_quote_product', FILTER_VALIDATE_INT);
+    if (!$id || $id < 1 || get_post_type($id) !== 'product') return $message;
+    $product = wc_get_product($id);
+    if (!$product || $product->get_status() !== 'publish' || post_password_required($id) || !$product->is_visible()) return $message;
+    $reference = $product->get_sku() ?: '#' . $id;
+    return sprintf("Please send me a bulk quote for %s [%s].\n\nQuantity required: ", $product->get_name(), $reference);
+});
 add_action('woocommerce_after_shop_loop_item', __NAMESPACE__ . '\\quote_button', 15);
 add_action('woocommerce_single_product_summary', __NAMESPACE__ . '\\quote_button', 33);
 
@@ -82,8 +91,8 @@ add_action('wp_footer', function () {
     if (!wp_script_is('tc-quotes','enqueued') || is_page('contact')) return;
     ?>
     <dialog id="tcq" aria-labelledby="tcq-title">
-        <div class="tcq-head"><h2 id="tcq-title">Request a quote</h2><button type="button" aria-label="Close" data-close>×</button></div>
-        <p>Choose quantities for your team. This list is separate from your cart.</p>
+        <div class="tcq-head"><h2 id="tcq-title">Request a bulk quote</h2><button type="button" aria-label="Close" data-close>×</button></div>
+        <p>Choose the quantities you need. TechCloud will review your request.</p>
         <div data-lines></div>
         <p role="status"></p>
         <div class="tcq-actions">

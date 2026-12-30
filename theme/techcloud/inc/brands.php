@@ -18,4 +18,5 @@ add_action('woocommerce_after_main_content', function () {
 add_action('wp_enqueue_scripts', function () {
     if (!is_front_page() && !(function_exists('is_shop') && is_shop())) return;
     wp_enqueue_style('techcloud-brands', get_theme_file_uri('assets/brands.css'), ['techcloud-rich'], filemtime(get_theme_file_path('assets/brands.css')));
+    wp_enqueue_script('techcloud-brands', get_theme_file_uri('assets/brands.js'), [], filemtime(get_theme_file_path('assets/brands.js')), true);
 }, 25);

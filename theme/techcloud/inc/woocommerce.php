@@ -43,7 +43,7 @@ function tc_store_archive_hero() {
         <img src="<?php echo esc_url(get_theme_file_uri('assets/workplace.webp')); ?>" alt="" fetchpriority="high">
         <div>
             <h1>TechCloud shop</h1>
-            <p>IT equipment and services for your business.</p>
+            <p>Request a bulk quote for any item, or buy directly when a price and purchase option are shown.</p>
             <a class="button button-light" href="#tc-catalog">Browse products <span aria-hidden="true">↓</span></a>
             <a class="text-link" href="<?php echo esc_url(home_url('/contact/')); ?>">Ask about equipment <?php echo tc_arrow(); ?></a>
         </div>

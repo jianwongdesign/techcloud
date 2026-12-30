@@ -6,8 +6,6 @@ $brands = [
     'lenovo.svg'    => ['Lenovo', 112],
     'dell.svg'      => ['Dell', 58],
     'hp.svg'        => ['HP', 55],
-    'acer.svg'      => ['Acer', 102],
-    'asus.svg'      => ['ASUS', 105],
     'apple.svg'     => ['Apple', 42],
     'autodesk.svg'  => ['Autodesk', 146],
     'microsoft.svg' => ['Microsoft', 141],
@@ -27,9 +25,13 @@ $brands = [
         <p>Looking for a specific device, software licence or network solution?</p>
         <a class="text-link" href="<?php echo esc_url(home_url('/contact/#contact-form')); ?>">Tell us what you need <?php echo tc_arrow(); ?></a>
     </div>
-    <ul class="tc-brands-grid" role="list">
-        <?php foreach ($brands as $file => [$label, $width]) : ?>
-            <li><img src="<?php echo esc_url(get_theme_file_uri('assets/brands/' . $file)); ?>" width="<?php echo (int)$width; ?>" alt="<?php echo esc_attr($label); ?>" loading="lazy" decoding="async"></li>
-        <?php endforeach; ?>
-    </ul>
+    <div class="tc-brands-window">
+        <div class="tc-brands-track">
+            <ul class="tc-brands-grid" role="list">
+                <?php foreach ($brands as $file => [$label, $width]) : ?>
+                    <li><img src="<?php echo esc_url(get_theme_file_uri('assets/brands/' . $file)); ?>" width="<?php echo (int) $width; ?>" alt="<?php echo esc_attr($label); ?>" loading="lazy" decoding="async"></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </div>
 </section>

@@ -1,6 +1,18 @@
 # TechCloud — premium custom-theme preview
 
-Updated 22 December 2026.
+Updated 30 December 2026.
+
+## WooCommerce purchase and bulk quote paths — 28 December
+
+Every item in the local [shop preview](http://localhost:8129/shop/#tc-catalog) offers a bulk quote. Eligible products also offer direct checkout. The existing Product Manager controls which simple products are quote-only. Desktop and mobile checks covered purchase and quote paths, quantities and the prefilled Contact enquiry. The live Shop accepts equipment enquiries. HitPay merchant access, sandbox verification and approved product prices are pending. See the [WooCommerce setup](docs/WOOCOMMERCE-SETUP.md).
+
+## Brand marquee in local review — 24 December
+
+The [homepage](http://localhost:8129/#brands) and [Shop](http://localhost:8129/shop/#brands) previews now scroll through 14 brand logos. Visitors using reduced motion or browsing without JavaScript see the full grid. Both pages passed browser checks at 320, 390, 820 and 1440 px. The live site still displays the TechCloud company logo only in those branding areas.
+
+## Live enquiries and site care — 23 December
+
+TechCloud Content 0.3.1 was deployed with the equipment quote form, service selection, private notification status and editorial comment controls. Run `python3 scripts/check-public-enquiries.py` to check the public forms without submitting an enquiry. For a local restore drill, run `python3 scripts/check-recovery.py PATH_TO_ARCHIVE --restore` with a private backup.
 
 ## Restart after the brand logo update — 22 December
 

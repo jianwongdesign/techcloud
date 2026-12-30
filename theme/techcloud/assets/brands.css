@@ -27,6 +27,18 @@
 }
 .tc-brands-grid > li { display: grid; place-items: center; margin: 0; padding: 0; min-height: clamp(88px, 7.3vw, 110px); background: #fff }
 .tc-brands-grid > li img { display: block; max-width: 74%; max-height: 58px; height: auto; object-fit: contain }
+.tc-brands-window { min-width: 0 }
+@media screen and (prefers-reduced-motion: no-preference) {
+    .has-marquee .tc-brands-window { overflow: hidden; border-block: 1px solid var(--line); background: #fff }
+    .has-marquee .tc-brands-track { display: flex; width: max-content; animation: tc-brands-scroll 64s linear infinite }
+    .has-marquee:focus-within .tc-brands-track { animation-play-state: paused }
+    .has-marquee .tc-brands-grid { display: flex; flex: none; gap: 0; border: 0; border-radius: 0 }
+    .has-marquee .tc-brands-grid > li { width: clamp(148px, 14vw, 192px); min-height: 108px }
+    @keyframes tc-brands-scroll { to { transform: translateX(-50%) } }
+}
+@media print {
+    .tc-brands-grid[aria-hidden] { display: none }
+}
 @media (max-width: 1050px) {
     .tc-brands { grid-template-columns: minmax(0, 1fr); gap: 22px }
     .tc-brands-copy h2 { max-width: none; margin-bottom: 10px }

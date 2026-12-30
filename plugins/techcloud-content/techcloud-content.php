@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechCloud Content
  * Description: Case studies and private contact enquiries for TechCloud's custom theme.
- * Version: 0.2.1
+ * Version: 0.3.1
  */
 defined('ABSPATH') || exit;
 function tc_register_content() {
@@ -18,3 +18,5 @@ add_action('init', 'tc_register_content');
 register_activation_hook(__FILE__, function () { tc_register_content(); flush_rewrite_rules(); });
 register_deactivation_hook(__FILE__, function () { flush_rewrite_rules(); });
 require_once __DIR__ . '/contact.php';
+require_once __DIR__ . '/notification-status.php';
+require_once __DIR__ . '/discussion.php';

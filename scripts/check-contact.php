@@ -44,6 +44,19 @@ try {
     $assert(is_int($id), 'Mail transport failure must preserve the enquiry.'); $records[] = $id;
     $assert($mail[1]['headers'] === ['Reply-To: qa@example.test'], 'An empty BCC setting must send no hidden copy.');
     $assert(str_contains(get_post_meta($id, '_tc_notification', true), 'failed'), 'Administrator must see notification failure.');
+    $quote = array_merge($payload, [
+        'request_type' => 'equipment', 'submission_token' => wp_generate_uuid4(),
+        'item' => 'Test workstation', 'quantity' => '3', 'needed_by' => '2099-07-15', 'message' => '',
+    ]);
+    $bad = tc_enquiry_validate(tc_enquiry_values(array_merge($quote, ['quantity' => '1.5', 'needed_by' => '2099-02-31', 'item' => ''])));
+    $assert(isset($bad['item'], $bad['quantity'], $bad['needed_by']), 'Reject missing item, fractional quantity and invalid calendar dates.');
+    $assert(!tc_enquiry_validate(tc_enquiry_values(array_merge($quote, ['needed_by' => '']))), 'A flexible delivery date is valid.');
+    $ip = '198.51.100.215'; $key_for($ip, $quote['submission_token']);
+    $quote_id = tc_process_enquiry($quote, $ip);
+    $assert(is_int($quote_id), 'An equipment quote must save.'); $records[] = $quote_id;
+    $assert(get_post_meta($quote_id, '_tc_item', true) === 'Test workstation' && get_post_meta($quote_id, '_tc_quantity', true) === '3' && get_post_meta($quote_id, '_tc_needed_by', true) === '2099-07-15', 'Quote fields must survive a failed email.');
+    $last = end($mail);
+    $assert($last['to'] === tc_enquiry_email() && str_contains($last['subject'], 'equipment quote') && str_contains($last['message'], 'Quantity: 3') && str_contains($last['message'], '2099-07-15'), 'Quote notification must include item details and use the existing recipient.');
     $response = wp_remote_get('http://wordpress/?post_type=tc_enquiry&p=' . $id, ['headers' => ['Host' => 'localhost:8129'], 'redirection' => 0]);
     $assert(!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 404 && !str_contains(wp_remote_retrieve_body($response), $payload['message']), 'Anonymous visitors must not see private enquiry content.');
     $type = get_post_type_object('tc_enquiry');

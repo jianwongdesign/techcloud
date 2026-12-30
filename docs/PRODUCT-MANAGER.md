@@ -36,7 +36,7 @@ Under **History**, expand a batch, check its contents, confirm and choose **Reve
 
 ## Review purchasing and quotes
 
-A shopper can add multiple simple products to **Quote**, change quantities and continue to the existing Contact form. The editable message lists product names, quantities and SKUs. Requests go through the existing private Enquiries workflow. They do not reserve stock, place orders or generate a binding quotation. Browser storage is required for the list. The regular product enquiry link is still available.
+Each catalogue item has a **Request a bulk quote** link. Shoppers can combine items, adjust quantities and continue to the existing Contact form. The editable message includes product names, quantities and SKUs where available. Requests go to private Enquiries. With JavaScript or browser storage unavailable, the link opens a single-item enquiry with the product already filled in. For direct sales, select **Buy and quote** on eligible simple products and set their approved price. Select **Quote only** when sales staff need to price the item individually.
 
 Quote mode blocks purchasing while the plugin is active. Leave sensitive prices out of the public catalogue. Review quote-only products before disabling the plugin, since WooCommerce can sell priced products without its purchase restriction. Discounts use the best matching quantity tier per cart line on the current unit price, including active sale prices. Standard coupons can still apply. Confirm discount and coupon policy before launch.
 

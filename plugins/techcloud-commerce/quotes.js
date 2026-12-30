@@ -15,7 +15,7 @@
 
     function message() {
         return ['Please send me a quotation for the following items:', '',
-            ...items.map(i => i.qty + ' × ' + i.name + (i.sku ? ' [' + i.sku + ']' : ' (#' + i.id + ')'))
+            ...items.map(i => i.qty + ' × ' + i.name + (i.sku ? ' [' + i.sku + ']' : ' (#' + i.id.split(':')[0] + ')'))
         ].join('\n');
     }
     if (form) {
@@ -24,7 +24,7 @@
         if (params.has('tc_quote') && items.length && text && !text.value) {
             text.value = message() + '\n\n';
             if (service) service.value = 'not-sure';
-            form.querySelector('h2').textContent = 'Request a quote';
+            form.querySelector('h2').textContent = 'Request a bulk quote';
             form.querySelector('.form-intro').textContent = 'Review your list and add any delivery or installation requirements below.';
         }
         // Clear only the submitted list after the existing enquiry handler
@@ -63,8 +63,10 @@
             catch {
                 status.textContent = 'Allow browser storage to save your list, or use the product enquiry link.';
                 request.hidden = true;
+                return false;
             }
         }
+        return true;
     }
     function render() {
         lines.replaceChildren();
@@ -101,15 +103,28 @@
             lines.append(row);
         }
     }
-    document.querySelectorAll('.tcq-add').forEach(button => {
-        button.hidden = false;
-        button.onclick = () => {
-            const {id, name, sku} = button.dataset;
-            const qty = Math.min(99999, Math.max(1, parseInt(button.closest('.summary')?.querySelector('input.qty')?.value, 10) || 1));
+    document.querySelectorAll('.tcq-add').forEach(link => {
+        link.onclick = event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+            let {id, name, sku} = link.dataset;
+            const summary = link.closest('.summary');
+            const variation = summary?.querySelector('form.variations_form');
+            if (Number(variation?.elements.variation_id?.value) > 0) {
+                const options = [...variation.querySelectorAll('select[name^="attribute_"]')];
+                const choices = options.map(option => option.selectedOptions[0]?.textContent.trim()).filter(Boolean);
+                id = variation.elements.variation_id.value + ':' + new URLSearchParams(options.map(option => [option.name, option.value])).toString();
+                if (choices.length) name += ' (' + choices.join(', ') + ')';
+                sku = summary.querySelector('.product_meta .sku')?.textContent.trim() || sku;
+            }
+            const qty = Math.min(99999, Math.max(1, parseInt(summary?.querySelector('form.cart:not(.grouped_form) input.qty')?.value, 10) || 1));
+            event.preventDefault();
             const existing = items.find(i => i.id === id);
             if (existing) existing.qty = Math.min(99999, existing.qty + qty);
             else items.push({id, name, sku, qty});
-            sync();
+            if (!sync()) {
+                location.assign(link.href);
+                return;
+            }
             render();
             dialog.showModal();
         };
